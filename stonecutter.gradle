@@ -1,0 +1,17 @@
+plugins {
+    id 'dev.kikugie.stonecutter'
+}
+
+stonecutter.active '1.16.1'
+
+// Build once for all GLFW targets. SDL already receives all three shortcuts.
+tasks.register('buildControlKeys', Exec) {
+    def source = file('src/main/native/ControlKeys.m')
+    def library = layout.buildDirectory.file('native/libControlKeys.dylib').get().asFile
+    inputs.file(source)
+    outputs.file(library)
+    doFirst { library.parentFile.mkdirs() }
+    commandLine 'clang', '-dynamiclib', '-arch', 'x86_64', '-arch', 'arm64',
+            '-mmacosx-version-min=10.13', '-framework', 'AppKit',
+            '-Wl,-install_name,@rpath/libControlKeys.dylib', source, '-o', library
+}

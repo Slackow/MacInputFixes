@@ -1,0 +1,12 @@
+plugins {
+    id 'dev.kikugie.stonecutter' version '0.9.8'
+}
+
+rootProject.name = 'mac-input-fixes'
+
+stonecutter {
+    create(rootProject) {
+        versions '1.16.1', '1.21.9', '26.1', '26.3'
+        vcsVersion = '1.16.1'
+    }
+}
